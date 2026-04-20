@@ -1,0 +1,62 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "gnn-cross-sell"
+version = "0.1.0"
+description = "Graph neural networks for cross-sell on product co-purchase graphs, with association-rule and item-item baselines."
+readme = "README.md"
+requires-python = ">=3.9"
+license = { text = "MIT" }
+authors = [
+    { name = "Murat Ova", email = "murat@productphilosophy.com" }
+]
+keywords = [
+    "graph-neural-networks",
+    "graphsage",
+    "lightgcn",
+    "cross-sell",
+    "recommender-systems",
+    "co-purchase-graph",
+    "association-rules",
+    "link-prediction"
+]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Developers",
+    "Intended Audience :: Science/Research",
+    "License :: OSI Approved :: MIT License",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.9",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Scientific/Engineering :: Information Analysis",
+    "Topic :: Scientific/Engineering :: Mathematics"
+]
+dependencies = [
+    "numpy>=1.23",
+    "scipy>=1.10",
+    "pandas>=1.5",
+    "scikit-learn>=1.2",
+    "networkx>=3.0"
+]
+
+[project.optional-dependencies]
+deep = ["torch>=2.0"]
+pyg = ["torch>=2.0", "torch-geometric>=2.3"]
+test = ["pytest>=7.0"]
+
+[project.urls]
+Homepage = "https://productphilosophy.com/articles/graph-neural-networks-cross-sell"
+Repository = "https://github.com/benovamurat/gnn-cross-sell"
+Issues = "https://github.com/benovamurat/gnn-cross-sell/issues"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
